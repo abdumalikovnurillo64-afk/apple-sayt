@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Zero-JS Checkbox State for Responsive Mobile Drawer -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true" />
+
+  <!-- ========================================================================
+       1. GLOBAL STICKY GLASSMORPHISM NAVIGATION BAR (44px)
+       ======================================================================== -->
+  <header class="global-nav" role="banner">
+    <nav class="nav-container" aria-label="Global">
+      <ul class="nav-list">
+        <!-- Apple Emblem -->
+        <li class="nav-item">
+          <a href="#top" class="nav-icon-link" aria-label="Apple">
+            <svg width="14" height="44" viewBox="0 0 14 44" fill="currentColor" aria-hidden="true">
+              <path d="M13.0729 17.6825a3.61 3.61 0 0 0-1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1-1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1-1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0-.031-.32 3.5686 3.5686 0 0 0-2.3445 1.2084 3.4629 3.4629 0 0 0-.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/>
+            </svg>
+          </a>
+        </li>
+
+        <!-- Desktop Navigation Links -->
+        <li class="nav-item nav-desktop-only"><a href="#store" class="nav-link">Store</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#mac" class="nav-link">Mac</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#ipad" class="nav-link">iPad</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#iphone" class="nav-link">iPhone</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#watch" class="nav-link">Watch</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#vision" class="nav-link">Vision</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#airpods" class="nav-link">AirPods</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#tv-home" class="nav-link">TV &amp; Home</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#entertainment" class="nav-link">Entertainment</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#accessories" class="nav-link">Accessories</a></li>
+        <li class="nav-item nav-desktop-only"><a href="#support" class="nav-link">Support</a></li>
+
+        <!-- Search, Shopping Bag & Mobile 2-Line Hamburger Toggle -->
+        <li class="nav-item nav-utilities">
+          <a href="#search" class="nav-icon-link" aria-label="Search apple.com">
+            <svg width="15" height="44" viewBox="0 0 15 44" fill="currentColor" aria-hidden="true">
+              <path d="M14.298 27.202l-3.87-3.87c.701-.929 1.122-2.081 1.122-3.332 0-3.06-2.489-5.55-5.55-5.55-3.06 0-5.55 2.49-5.55 5.55 0 3.061 2.49 5.55 5.55 5.55 1.251 0 2.403-.421 3.332-1.122l3.87 3.87c.151.151.35.228.548.228s.396-.076.548-.228c.301-.303.301-.793 0-1.096zm-12.298-7.202c0-2.206 1.794-4 4-4s4 1.794 4 4-1.794 4-4 4-4-1.794-4-4z"/>
+            </svg>
+          </a>
+          <a href="#bag" class="nav-icon-link" aria-label="Shopping Bag">
+            <svg width="14" height="44" viewBox="0 0 14 44" fill="currentColor" aria-hidden="true">
+              <path d="M11.3535 16.0283h-1.0205a3.4229 3.4229 0 0 0-3.333-2.9648 3.4229 3.4229 0 0 0-3.333 2.9648h-1.02a2.1184 2.1184 0 0 0-2.117 2.1162v7.7155a2.1186 2.1186 0 0 0 2.1162 2.1167h8.707a2.1186 2.1186 0 0 0 2.1168-2.1167v-7.7155a2.1184 2.1184 0 0 0-2.1165-2.1162zm-4.3535-1.8652a2.3169 2.3169 0 0 1 2.2222 1.8652h-4.4444a2.3169 2.3169 0 0 1 2.2222-1.8652zm5.37 11.6969a1.0182 1.0182 0 0 1-1.0166 1.0171h-8.7069a1.0182 1.0182 0 0 1-1.0165-1.0171v-7.7155a1.0178 1.0178 0 0 1 1.0166-1.0166h8.707a1.0178 1.0178 0 0 1 1.0164 1.0166z"/>
+            </svg>
+          </a>
+          <label for="nav-toggle" class="hamburger-btn" aria-label="Menu">
+            <span class="hamburger-line line-top"></span>
+            <span class="hamburger-line line-bottom"></span>
+          </label>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Full-Screen Mobile Navigation Drawer -->
+    <div class="mobile-drawer" aria-label="Mobile Menu">
+      <ul class="mobile-drawer-list">
+        <li><a href="#store" class="mobile-drawer-link">Store</a></li>
+        <li><a href="#mac" class="mobile-drawer-link">Mac</a></li>
+        <li><a href="#ipad" class="mobile-drawer-link">iPad</a></li>
+        <li><a href="#iphone" class="mobile-drawer-link">iPhone</a></li>
+        <li><a href="#watch" class="mobile-drawer-link">Watch</a></li>
+        <li><a href="#vision" class="mobile-drawer-link">Vision</a></li>
+        <li><a href="#airpods" class="mobile-drawer-link">AirPods</a></li>
+        <li><a href="#tv-home" class="mobile-drawer-link">TV &amp; Home</a></li>
+        <li><a href="#entertainment" class="mobile-drawer-link">Entertainment</a></li>
+        <li><a href="#accessories" class="mobile-drawer-link">Accessories</a></li>
+        <li><a href="#support" class="mobile-drawer-link">Support</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. RIBBON PROMO BANNER
+       ======================================================================== -->
+  <div class="ribbon-banner" role="region" aria-label="Trade-in offer">
+    <p>
+      Get $180–$650 in credit when you trade in iPhone 13 or higher.<sup>1</sup>
+      <a href="#trade-in" class="ribbon-link">Shop iPhone <span aria-hidden="true">&rsaquo;</span></a>
+    </p>
+  </div>
+
+  <!-- ========================================================================
+       3. MAIN HOMEPAGE CONTENT
+       ======================================================================== -->
+  <main id="top">
+    <!-- FULL-BLEED HERO STACK -->
+    <section class="hero-stack" aria-label="Featured Hardware">
+      <!-- HERO 1: iPhone 16 Pro (Obsidian Black #000000) -->
+      <article id="iphone" class="hero-unit hero-iphone-pro">
+        <a href="#iphone-16-pro" class="unit-overlay-link" aria-label="iPhone 16 Pro"></a>
+        <div class="hero-copy">
+          <h1 class="hero-headline">iPhone 16 Pro</h1>
+          <p class="hero-subhead">Hello, <span class="ai-gradient">Apple Intelligence.</span></p>
+          <div class="cta-group">
+            <a href="#iphone-16-pro-learn" class="btn-pill btn-primary">Learn more</a>
+            <a href="#iphone-16-pro-buy" class="btn-pill btn-outline-blue-dark">Buy</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <!-- Studio Hardware Render: iPhone 16 Pro in Desert Titanium -->
+          <svg class="hero-svg-art" viewBox="0 0 980 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPhone 16 Pro Desert Titanium finish">
+            <defs>
+              <linearGradient id="desertFrame" x1="180" y1="20" x2="800" y2="430" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ebd5c1"/>
+                <stop offset="30%" stop-color="#c3a487"/>
+                <stop offset="68%" stop-color="#8b6c52"/>
+                <stop offset="100%" stop-color="#dfC5ad"/>
+              </linearGradient>
+              <linearGradient id="desertBackGlass" x1="200" y1="30" x2="520" y2="430" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#42352c"/>
+                <stop offset="50%" stop-color="#29201a"/>
+                <stop offset="100%" stop-color="#16110e"/>
+              </linearGradient>
+              <linearGradient id="plateauGrad" x1="215" y1="50" x2="395" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#574539"/>
+                <stop offset="100%" stop-color="#261e18"/>
+              </linearGradient>
+              <radialGradient id="proLens" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="38%" stop-color="#0f172a"/>
+                <stop offset="78%" stop-color="#030712"/>
+                <stop offset="100%" stop-color="#334155"/>
+              </radialGradient>
+              <linearGradient id="intelligenceRim" x1="485" y1="52" x2="805" y2="430" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="33%" stop-color="#c084fc"/>
+                <stop offset="67%" stop-color="#fb7185"/>
+                <stop offset="100%" stop-color="#fb923c"/>
+              </linearGradient>
+              <filter id="aiBloom" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="11" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Warm Desert Titanium Ambient Floor Glow -->
+            <ellipse cx="490" cy="405" rx="420" ry="75" fill="#b48a64" opacity="0.24"/>
+
+            <!-- Left Unit: Rear Desert Titanium Triple-Camera System -->
+            <g transform="translate(185, 28)">
+              <rect x="0" y="0" width="310" height="440" rx="56" fill="url(#desertFrame)"/>
+              <rect x="5" y="5" width="300" height="430" rx="52" fill="url(#desertBackGlass)"/>
+              <!-- Camera Control Button Flush Accent -->
+              <rect x="307" y="188" width="4" height="46" rx="2" fill="#e5ccb5"/>
+              <!-- Precision-Milled Glass Camera Plateau -->
+              <rect x="26" y="26" width="174" height="182" rx="42" fill="url(#plateauGrad)" stroke="#c7a88b" stroke-width="1.5" stroke-opacity="0.6"/>
+              <!-- Fusion 48MP Main Lens -->
+              <circle cx="75" cy="74" r="36" fill="#120f0d" stroke="#dcc0a6" stroke-width="3.2"/>
+              <circle cx="75" cy="74" r="25" fill="url(#proLens)"/>
+              <circle cx="67" cy="66" r="6.5" fill="#60a5fa" opacity="0.5"/>
+              <!-- 48MP Ultra-Wide Lens -->
+              <circle cx="75" cy="160" r="36" fill="#120f0d" stroke="#dcc0a6" stroke-width="3.2"/>
+              <circle cx="75" cy="160" r="25" fill="url(#proLens)"/>
+              <circle cx="67" cy="152" r="6.5" fill="#818cf8" opacity="0.5"/>
+              <!-- 5x Tetraprism Telephoto Lens -->
+              <circle cx="152" cy="117" r="36" fill="#120f0d" stroke="#dcc0a6" stroke-width="3.2"/>
+              <circle cx="152" cy="117" r="25" fill="url(#proLens)"/>
+              <circle cx="144" cy="109" r="6.5" fill="#38bdf8" opacity="0.5"/>
+              <!-- Adaptive True Tone Flash & LiDAR Scanner -->
+              <circle cx="152" cy="56" r="11.5" fill="#fef3c7" stroke="#a6896f" stroke-width="1.5"/>
+              <circle cx="152" cy="176" r="12.5" fill="#09090b" stroke="#7c634e" stroke-width="1.5"/>
+              <!-- Metallic Apple Emblem -->
+              <path d="M161 294c-4.7 0-8.5 2.8-10.8 2.8-2.4 0-5.7-2.6-9.5-2.6-7.2 0-14.6 6-14.6 17.3 0 7 2.7 14.5 6.1 19.3 2.8 4.1 5.5 7.4 9.4 7.4 3.7 0 5.3-2.3 9.6-2.3 4.4 0 5.7 2.3 9.6 2.3 4.1 0 6.7-3.7 9.3-7.4 2.9-4.2 4.1-8.3 4.2-8.5-.1-.1-8-3-8-12 0-7.5 6.2-11.2 6.5-11.4-3.6-5.1-9-5.8-11.8-4.9z" fill="#d4b598" opacity="0.32"/>
+            </g>
+
+            <!-- Right Unit: Front Super Retina XDR Display with Apple Intelligence Perimeter Glow -->
+            <g transform="translate(485, 56)">
+              <rect x="0" y="0" width="310" height="420" rx="56" fill="url(#desertFrame)"/>
+              <rect x="5" y="5" width="300" height="410" rx="52" fill="#030305"/>
+              <!-- Apple Intelligence Edge Illumination -->
+              <rect x="10" y="10" width="290" height="400" rx="47" stroke="url(#intelligenceRim)" stroke-width="5" filter="url(#aiBloom)"/>
+              <rect x="10" y="10" width="290" height="400" rx="47" stroke="#ffffff" stroke-width="1" stroke-opacity="0.7"/>
+              <!-- Dynamic Island -->
+              <rect x="109" y="24" width="92" height="25" rx="12.5" fill="#000000" stroke="#1f1f24" stroke-width="1"/>
+              <circle cx="180" cy="36.5" r="4.5" fill="#172554"/>
+              <!-- Subtle Ambient Screen Glow -->
+              <ellipse cx="155" cy="230" rx="115" ry="135" fill="url(#intelligenceRim)" opacity="0.16"/>
+              <!-- Lock Screen Clock -->
+              <text x="155" y="114" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="58" font-weight="600" letter-spacing="-2.5" opacity="0.95">9:41</text>
+              <text x="155" y="138" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="500" opacity="0.78">Friday, November 27</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- HERO 2: iPhone 16 (Vibrant Ultramarine Gradient) -->
+      <article class="hero-unit hero-iphone-16">
+        <a href="#iphone-16" class="unit-overlay-link" aria-label="iPhone 16"></a>
+        <div class="hero-copy">
+          <h2 class="hero-headline">iPhone 16</h2>
+          <p class="hero-subhead">Hello, Apple Intelligence.</p>
+          <div class="cta-group">
+            <a href="#iphone-16-learn" class="btn-pill btn-white">Learn more</a>
+            <a href="#iphone-16-buy" class="btn-pill btn-outline-white">Buy</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <!-- Studio Render: Ultramarine & Teal Vertical Dual-Camera iPhone 16 -->
+          <svg class="hero-svg-art" viewBox="0 0 980 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPhone 16 in Ultramarine and Teal">
+            <defs>
+              <linearGradient id="ultraBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6f8eff"/>
+                <stop offset="50%" stop-color="#4869e8"/>
+                <stop offset="100%" stop-color="#2b46b5"/>
+              </linearGradient>
+              <linearGradient id="tealBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#83dbd6"/>
+                <stop offset="55%" stop-color="#4db3ad"/>
+                <stop offset="100%" stop-color="#2c827d"/>
+              </linearGradient>
+              <linearGradient id="pinkBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f9add4"/>
+                <stop offset="55%" stop-color="#e372ac"/>
+                <stop offset="100%" stop-color="#b54780"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Left Angled Teal iPhone 16 -->
+            <g transform="translate(168, 92) rotate(-8)">
+              <rect x="0" y="0" width="225" height="385" rx="44" fill="#28746f"/>
+              <rect x="4" y="4" width="217" height="377" rx="41" fill="url(#tealBody)"/>
+              <rect x="24" y="24" width="58" height="120" rx="29" fill="#3a9d97" stroke="#a6ece8" stroke-width="1.5"/>
+              <circle cx="53" cy="53" r="22" fill="#0d1117" stroke="#bdf4f0" stroke-width="2.5"/>
+              <circle cx="53" cy="53" r="14" fill="#172554"/>
+              <circle cx="53" cy="112" r="22" fill="#0d1117" stroke="#bdf4f0" stroke-width="2.5"/>
+              <circle cx="53" cy="112" r="14" fill="#172554"/>
+              <circle cx="98" cy="82" r="7.5" fill="#fef3c7"/>
+            </g>
+
+            <!-- Right Angled Pink iPhone 16 -->
+            <g transform="translate(588, 68) rotate(8)">
+              <rect x="0" y="0" width="225" height="385" rx="44" fill="#a33f73"/>
+              <rect x="4" y="4" width="217" height="377" rx="41" fill="url(#pinkBody)"/>
+              <rect x="24" y="24" width="58" height="120" rx="29" fill="#d15f99" stroke="#fbcfe8" stroke-width="1.5"/>
+              <circle cx="53" cy="53" r="22" fill="#0d1117" stroke="#fce7f3" stroke-width="2.5"/>
+              <circle cx="53" cy="53" r="14" fill="#1e1b4b"/>
+              <circle cx="53" cy="112" r="22" fill="#0d1117" stroke="#fce7f3" stroke-width="2.5"/>
+              <circle cx="53" cy="112" r="14" fill="#1e1b4b"/>
+              <circle cx="98" cy="82" r="7.5" fill="#fef3c7"/>
+            </g>
+
+            <!-- Center Hero Ultramarine iPhone 16 -->
+            <g transform="translate(366, 32)">
+              <rect x="0" y="0" width="248" height="415" rx="48" fill="#263fa3"/>
+              <rect x="5" y="5" width="238" height="405" rx="44" fill="url(#ultraBody)"/>
+              <!-- Vertical Spatial Camera Pill -->
+              <rect x="26" y="26" width="66" height="134" rx="33" fill="#3a59d1" stroke="#a3b8ff" stroke-width="1.8"/>
+              <circle cx="59" cy="59" r="24.5" fill="#090d16" stroke="#cbd9ff" stroke-width="2.6"/>
+              <circle cx="59" cy="59" r="15" fill="#1e3a8a"/>
+              <circle cx="53" cy="53" r="4.5" fill="#93c5fd" opacity="0.65"/>
+              <circle cx="59" cy="124" r="24.5" fill="#090d16" stroke="#cbd9ff" stroke-width="2.6"/>
+              <circle cx="59" cy="124" r="15" fill="#1e3a8a"/>
+              <circle cx="53" cy="118" r="4.5" fill="#93c5fd" opacity="0.65"/>
+              <circle cx="110" cy="91" r="8.5" fill="#fef9c3" stroke="#93a8f8" stroke-width="1"/>
+              <!-- Color-Infused Back Apple Logo -->
+              <path d="M130 232c-4 0-7.2 2.3-9.1 2.3-2 0-4.8-2.2-8-2.2-6.1 0-12.2 5-12.2 14.5 0 5.9 2.3 12.1 5.1 16.2 2.3 3.4 4.6 6.2 7.9 6.2 3.1 0 4.5-1.9 8.1-1.9 3.7 0 4.8 1.9 8.1 1.9 3.4 0 5.6-3.1 7.8-6.2 2.4-3.5 3.5-6.9 3.6-7.2-.1-.1-6.7-2.5-6.7-10.1 0-6.3 5.2-9.4 5.5-9.6-3-4.3-7.6-4.8-10.1-3.9z" fill="#ffffff" opacity="0.34"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- HERO 3: Apple Watch Series 10 (Light #f5f5f7) -->
+      <article id="watch" class="hero-unit hero-watch">
+        <a href="#watch-series-10" class="unit-overlay-link" aria-label="Apple Watch Series 10"></a>
+        <div class="hero-copy">
+          <h2 class="watch-lockup">
+            <svg width="34" height="41" viewBox="0 0 14 17" fill="#1d1d1f" aria-hidden="true">
+              <path d="M13.0729 6.6825a3.61 3.61 0 0 0-1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1-1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1-1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0-.031-.32 3.5686 3.5686 0 0 0-2.3445 1.2084 3.4629 3.4629 0 0 0-.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/>
+            </svg>
+            <span>WATCH</span>
+          </h2>
+          <div class="watch-series-eyebrow">SERIES 10</div>
+          <p class="hero-subhead">Thinstant classic.</p>
+          <div class="cta-group">
+            <a href="#watch-learn" class="btn-pill btn-primary">Learn more</a>
+            <a href="#watch-buy" class="btn-pill btn-outline-blue-light">Buy</a>
+          </div>
+        </div>
+        <div class="hero-stage">
+          <!-- Studio Hardware Render: Jet Black Aluminum & Rose Gold Titanium Apple Watch Series 10 -->
+          <svg class="hero-svg-art" viewBox="0 0 980 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple Watch Series 10">
+            <defs>
+              <linearGradient id="jetBlackBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3f3f46"/>
+                <stop offset="32%" stop-color="#121214"/>
+                <stop offset="70%" stop-color="#040405"/>
+                <stop offset="100%" stop-color="#52525b"/>
+              </linearGradient>
+              <linearGradient id="roseGoldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3d2c1"/>
+                <stop offset="45%" stop-color="#d8a48f"/>
+                <stop offset="100%" stop-color="#a8735e"/>
+              </linearGradient>
+              <linearGradient id="sportBand" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#18181b"/>
+                <stop offset="50%" stop-color="#2d2d32"/>
+                <stop offset="100%" stop-color="#121215"/>
+              </linearGradient>
+              <linearGradient id="fluxGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff5e3a"/>
+                <stop offset="55%" stop-color="#ff9500"/>
+                <stop offset="100%" stop-color="#ffcc00"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Studio Contact Shadow -->
+            <ellipse cx="490" cy="388" rx="290" ry="14" fill="#000000" opacity="0.11"/>
+
+            <!-- Left Watch: Ultra-Thin 9.7mm Side Profile -->
+            <g transform="translate(265, 68)">
+              <path d="M24 0h28l-4 82h-20L24 0z" fill="url(#sportBand)"/>
+              <path d="M28 264h20l4 70H24l4-70z" fill="url(#sportBand)"/>
+              <rect x="21" y="78" width="34" height="190" rx="17" fill="url(#jetBlackBody)"/>
+              <rect x="50" y="114" width="10" height="34" rx="4.5" fill="#27272a" stroke="#71717a" stroke-width="1"/>
+              <rect x="52" y="168" width="4.5" height="48" rx="2" fill="#27272a"/>
+            </g>
+
+            <!-- Center Watch: Jet Black Wide-Angle OLED Flux Face -->
+            <g transform="translate(388, 28)">
+              <path d="M48 0h124l-11 72H59L48 0z" fill="url(#sportBand)"/>
+              <path d="M59 294h102l11 72H48l11-72z" fill="url(#sportBand)"/>
+              <rect x="14" y="58" width="192" height="250" rx="52" fill="url(#jetBlackBody)" stroke="#52525b" stroke-width="1.5"/>
+              <rect x="206" y="112" width="12" height="40" rx="5.5" fill="#1f1f23" stroke="#71717a" stroke-width="1.2"/>
+              <rect x="24" y="68" width="172" height="230" rx="43" fill="#000000"/>
+              <path d="M28 160 Q110 136 192 166 L192 254 Q192 294 152 294 L68 294 Q28 294 28 254 Z" fill="url(#fluxGradient)"/>
+              <text x="110" y="142" text-anchor="middle" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">10</text>
+              <text x="110" y="236" text-anchor="middle" fill="#09090b" font-family="-apple-system, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">09</text>
+              <circle cx="56" cy="100" r="12" stroke="#ff7b00" stroke-width="2.5" fill="none"/>
+              <circle cx="164" cy="100" r="12" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+            </g>
+
+            <!-- Right Watch: Rose Gold Titanium Reflections Face -->
+            <g transform="translate(632, 62)">
+              <path d="M40 0h96l-8 60H48L40 0z" fill="#d6a592"/>
+              <path d="M48 242h80l8 60H40l8-60z" fill="#d6a592"/>
+              <rect x="12" y="48" width="152" height="204" rx="42" fill="url(#roseGoldBody)" stroke="#f5d5c6" stroke-width="1.5"/>
+              <rect x="164" y="92" width="10" height="32" rx="4.5" fill="#c9937e"/>
+              <rect x="21" y="57" width="134" height="186" rx="34" fill="#0c0a09"/>
+              <circle cx="88" cy="150" r="56" stroke="#e5b8a4" stroke-width="2" stroke-dasharray="3 6"/>
+              <line x1="88" y1="150" x2="62" y2="122" stroke="#f5d5c6" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="88" y1="150" x2="126" y2="116" stroke="#f5d5c6" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="88" cy="150" r="4" fill="#ff6b35"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         4. TWO-COLUMN RESPONSIVE PROMO GRID (12px GAP, 580px HEIGHT)
+         ====================================================================== -->
+    <section class="promo-grid" aria-label="Apple Product Lineup">
+      <!-- CARD 1: MacBook Air -->
+      <article id="mac" class="promo-card card-light">
+        <a href="#macbook-air" class="unit-overlay-link" aria-label="MacBook Air"></a>
+        <div class="promo-copy">
+          <h3 class="promo-title">MacBook Air</h3>
+          <p class="promo-subhead">Lean. Mean. M3 machine.</p>
+          <div class="cta-group">
+            <a href="#macbook-air-learn" class="btn-pill btn-primary">Learn more</a>
+            <a href="#macbook-air-buy" class="btn-pill btn-outline-blue-light">Buy</a>
+          </div>
+        </div>
+        <div class="promo-visual">
+          <svg viewBox="0 0 560 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MacBook Air M3">
+            <defs>
+              <linearGradient id="mbaWallpaper" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="40%" stop-color="#1d4ed8"/>
+                <stop offset="76%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#bae6fd"/>
+              </linearGradient>
+              <linearGradient id="mbaChassis" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9ca3af"/>
+                <stop offset="22%" stop-color="#e5e7eb"/>
+                <stop offset="50%" stop-color="#f9fafb"/>
+                <stop offset="78%" stop-color="#d1d5db"/>
+                <stop offset="100%" stop-color="#9ca3af"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="280" cy="316" rx="236" ry="12" fill="#000000" opacity="0.12"/>
+            <rect x="108" y="40" width="344" height="234" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+            <rect x="116" y="48" width="328" height="216" rx="10" fill="url(#mbaWallpaper)"/>
+            <path d="M116 184 C196 122, 290 220, 444 134 L444 264 L116 264 Z" fill="#0284c7" opacity="0.68"/>
+            <path d="M116 218 C212 174, 326 244, 444 188 L444 264 L116 264 Z" fill="#0f172a" opacity="0.56"/>
+            <path d="M256 48 h48 v8 a4 4 0 0 1 -4 4 h-40 a4 4 0 0 1 -4 -4 z" fill="#090d16"/>
+            <path d="M54 274 H506 L494 292 C490 298 482 301 472 301 H88 C78 301 70 298 66 292 Z" fill="url(#mbaChassis)"/>
+            <path d="M244 274 h72 a6 6 0 0 1 -6 6 h-60 a6 6 0 0 1 -6 -6 z" fill="#9ca3af"/>
+          </svg>
+        </div>
+      </article>
+
+      <!-- CARD 2: iPad Pro (Pure Black #000000) -->
+      <article id="ipad" class="promo-card card-dark">
+        <a href="#ipad-pro" class="unit-overlay-link" aria-label="iPad Pro"></a>
+        <div class="promo-copy">
+          <h3 class="promo-title">iPad Pro</h3>
+          <p class="promo-subhead">Unbelievably thin. Incredibly powerful.</p>
+          <div class="cta-group">
+            <a href="#ipad-pro-learn" class="btn-pill btn-primary">Learn more</a>
+            <a href="#ipad-pro-buy" class="btn-pill btn-outline-blue-dark">Buy</a>
+          </div>
+        </div>
+        <div class="promo-visual">
+          <svg viewBox="0 0 560 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPad Pro Tandem OLED and Apple Pencil Pro">
+            <defs>
+              <linearGradient id="tandemRibbon" x1="120" y1="70" x2="430" y2="290" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="35%" stop-color="#818cf8"/>
+                <stop offset="70%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#fb923c"/>
+              </linearGradient>
+            </defs>
+            <!-- Space Black iPad Pro Chassis -->
+            <rect x="115" y="42" width="310" height="268" rx="22" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+            <rect x="123" y="50" width="294" height="252" rx="16" fill="#050507"/>
+            <!-- Luminous Tandem OLED Graphic -->
+            <path d="M165 245 C195 110, 290 95, 365 180 C395 215, 340 275, 250 250 C190 232, 150 275, 165 245 Z" fill="url(#tandemRibbon)" opacity="0.88"/>
+            <path d="M190 215 C225 130, 315 135, 345 205" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+            <!-- Apple Pencil Pro Resting Diagonally -->
+            <g transform="translate(442, 68) rotate(14)">
+              <rect x="0" y="0" width="12" height="225" rx="6" fill="#f8fafc"/>
+              <path d="M0 222 L6 244 L12 222 Z" fill="#cbd5e1"/>
+              <path d="M4.5 238 L6 244 L7.5 238 Z" fill="#64748b"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- CARD 3: AirPods Pro 2 (Pure Black #000000) -->
+      <article id="airpods" class="promo-card card-dark">
+        <a href="#airpods-pro-2" class="unit-overlay-link" aria-label="AirPods Pro 2"></a>
+        <div class="promo-copy">
+          <h3 class="promo-title">AirPods Pro 2</h3>
+          <p class="promo-subhead">Now with a Hearing Aid feature.<sup>2</sup></p>
+          <div class="cta-group">
+            <a href="#airpods-learn" class="btn-pill btn-primary">Learn more</a>
+            <a href="#airpods-buy" class="btn-pill btn-outline-blue-dark">Buy</a>
+          </div>
+        </div>
+        <div class="promo-visual">
+          <svg viewBox="0 0 560 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AirPods Pro 2">
+            <defs>
+              <radialGradient id="podGloss" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="65%" stop-color="#e2e8f0"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </radialGradient>
+              <linearGradient id="stemGloss" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#cbd5e1"/>
+                <stop offset="45%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+            </defs>
+            <!-- Acoustic Soundwave Halo -->
+            <circle cx="280" cy="185" r="135" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.22"/>
+            <circle cx="280" cy="185" r="105" stroke="#60a5fa" stroke-width="1.2" stroke-opacity="0.32"/>
+            <!-- Left AirPod Pro -->
+            <g transform="translate(175, 92) rotate(-14)">
+              <rect x="24" y="62" width="18" height="105" rx="9" fill="url(#stemGloss)"/>
+              <ellipse cx="34" cy="44" rx="34" ry="30" fill="url(#podGloss)"/>
+              <ellipse cx="64" cy="44" rx="14" ry="22" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+              <ellipse cx="22" cy="36" rx="8" ry="13" fill="#1e293b"/>
+            </g>
+            <!-- Right AirPod Pro -->
+            <g transform="translate(385, 92) scale(-1, 1) rotate(-14)">
+              <rect x="24" y="62" width="18" height="105" rx="9" fill="url(#stemGloss)"/>
+              <ellipse cx="34" cy="44" rx="34" ry="30" fill="url(#podGloss)"/>
+              <ellipse cx="64" cy="44" rx="14" ry="22" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+              <ellipse cx="22" cy="36" rx="8" ry="13" fill="#1e293b"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- CARD 4: Apple Vision Pro (Light #f5f5f7) -->
+      <article id="vision" class="promo-card card-vision">
+        <a href="#vision-pro" class="unit-overlay-link" aria-label="Apple Vision Pro"></a>
+        <div class="promo-visual">
+          <svg viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple Vision Pro">
+            <defs>
+              <linearGradient id="visorGlass" x1="110" y1="60" x2="450" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#090d16"/>
+                <stop offset="35%" stop-color="#1e293b"/>
+                <stop offset="65%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#020617"/>
+              </linearGradient>
+              <linearGradient id="aluRim" x1="100" y1="60" x2="460" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="50%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#94a3b8"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="280" cy="264" rx="185" ry="12" fill="#000000" opacity="0.1"/>
+            <!-- Solo Knit Band -->
+            <path d="M128 115 C75 115, 65 185, 128 190" stroke="#94a3b8" stroke-width="26" stroke-linecap="round"/>
+            <path d="M432 115 C485 115, 495 185, 432 190" stroke="#94a3b8" stroke-width="26" stroke-linecap="round"/>
+            <!-- Aluminum Enclosure Frame -->
+            <path d="M125 96 C125 68, 435 68, 435 96 L444 176 C444 218, 355 224, 312 194 C292 180, 268 180, 248 194 C205 224, 116 218, 116 176 Z" fill="url(#aluRim)"/>
+            <!-- 3D Laminated Front Glass -->
+            <path d="M132 100 C132 75, 428 75, 428 100 L436 172 C436 210, 352 216, 310 188 C291 175, 269 175, 250 188 C208 216, 124 210, 124 172 Z" fill="url(#visorGlass)"/>
+            <!-- Specular Glass Highlight -->
+            <path d="M150 96 C210 82, 350 82, 410 96" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="promo-copy">
+          <h3 class="logo-lockup">
+            <svg width="26" height="32" viewBox="0 0 14 17" fill="#1d1d1f" aria-hidden="true">
+              <path d="M13.0729 6.6825a3.61 3.61 0 0 0-1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1-1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1-1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0-.031-.32 3.5686 3.5686 0 0 0-2.3445 1.2084 3.4629 3.4629 0 0 0-.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/>
+            </svg>
+            <span>Vision Pro</span>
+          </h3>
+          <p class="promo-subhead">Welcome to the era of spatial computing.</p>
+          <div class="cta-group">
+            <a href="#vision-learn" class="btn-pill btn-primary">Learn more</a>
+            <a href="#vision-buy" class="btn-pill btn-outline-blue-light">Buy</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5: Apple Trade In (Light #f5f5f7) -->
+      <article id="trade-in" class="promo-card card-light">
+        <a href="#apple-trade-in" class="unit-overlay-link" aria-label="Apple Trade In"></a>
+        <div class="promo-copy">
+          <h3 class="logo-lockup">
+            <svg width="26" height="32" viewBox="0 0 14 17" fill="#1d1d1f" aria-hidden="true">
+              <path d="M13.0729 6.6825a3.61 3.61 0 0 0-1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1-1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1-1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0-.031-.32 3.5686 3.5686 0 0 0-2.3445 1.2084 3.4629 3.4629 0 0 0-.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/>
+            </svg>
+            <span>Trade In</span>
+          </h3>
+          <p class="promo-subhead">Get $180–$650 in credit when you trade in iPhone 13 or higher.<sup>1</sup></p>
+          <div class="cta-group">
+            <a href="#trade-in-estimate" class="btn-pill btn-primary">Get your estimate</a>
+          </div>
+        </div>
+        <div class="promo-visual">
+          <svg viewBox="0 0 560 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPhone Upgrade Trade In">
+            <!-- Previous Generation iPhone -->
+            <g transform="translate(155, 58) rotate(-8)">
+              <rect x="0" y="0" width="142" height="260" rx="28" fill="#334155"/>
+              <rect x="4" y="4" width="134" height="252" rx="25" fill="#475569"/>
+              <rect x="16" y="16" width="54" height="54" rx="14" fill="#334155"/>
+              <circle cx="32" cy="32" r="10" fill="#0f172a"/>
+              <circle cx="54" cy="54" r="10" fill="#0f172a"/>
+            </g>
+            <!-- New iPhone 16 Pro -->
+            <g transform="translate(265, 38) rotate(6)">
+              <rect x="0" y="0" width="152" height="278" rx="30" fill="#bfa084"/>
+              <rect x="4" y="4" width="144" height="270" rx="27" fill="#2c241e"/>
+              <rect x="16" y="16" width="76" height="80" rx="18" fill="#42352c"/>
+              <circle cx="38" cy="38" r="14" fill="#090d16" stroke="#d5b89c" stroke-width="1.8"/>
+              <circle cx="38" cy="74" r="14" fill="#090d16" stroke="#d5b89c" stroke-width="1.8"/>
+              <circle cx="70" cy="56" r="14" fill="#090d16" stroke="#d5b89c" stroke-width="1.8"/>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- CARD 6: Apple Card (Light #f5f5f7) -->
+      <article id="apple-card" class="promo-card card-light">
+        <a href="#apple-card-detail" class="unit-overlay-link" aria-label="Apple Card"></a>
+        <div class="promo-copy">
+          <h3 class="logo-lockup">
+            <svg width="26" height="32" viewBox="0 0 14 17" fill="#1d1d1f" aria-hidden="true">
+              <path d="M13.

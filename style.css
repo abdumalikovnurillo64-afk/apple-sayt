@@ -1,0 +1,1031 @@
+/* ==========================================================================
+
+APPLE DESIGN TOKENS & SYSTEM RESET
+========================================================================== */
+:root {
+--bg-page: #ffffff;
+--bg-surface-light: #f5f5f7;
+--bg-surface-dark: #000000;
+--nav-bg: rgba(251, 251, 253, 0.8);
+--nav-text: rgba(0, 0, 0, 0.8);
+--text-dark: #1d1d1f;
+--text-light: #f5f5f7;
+--text-muted-light: #6e6e73;
+--text-muted-dark: #86868b;
+--blue-primary: #0071e3;
+--blue-hover: #0077ed;
+--blue-link-light: #0066cc;
+--blue-link-dark: #2997ff;
+--border-divider: #d2d2d7;
+--grid-gutter: 12px;
+--font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+--transition-apple: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html {
+font-family: var(--font-apple);
+font-size: 17px;
+line-height: 1.47059;
+font-weight: 400;
+letter-spacing: -0.022em;
+color: var(--text-dark);
+background-color: var(--bg-page);
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+scroll-behavior: smooth;
+}
+
+body {
+width: 100%;
+overflow-x: hidden;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+ul, ol {
+list-style: none;
+}
+
+svg {
+display: block;
+}
+
+sup {
+font-size: 0.58em;
+line-height: 0;
+vertical-align: super;
+}
+
+/* ==========================================================================
+2. GLOBAL STICKY GLASSMORPHISM NAVIGATION BAR (44px)
+========================================================================== */
+.nav-toggle-input {
+display: none;
+}
+
+.global-nav {
+position: sticky;
+top: 0;
+left: 0;
+width: 100%;
+height: 44px;
+z-index: 9999;
+background-color: var(--nav-bg);
+backdrop-filter: saturate(180%) blur(20px);
+-webkit-backdrop-filter: saturate(180%) blur(20px);
+border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.nav-container {
+max-width: 1024px;
+height: 44px;
+margin: 0 auto;
+padding: 0 22px;
+display: flex;
+align-items: center;
+}
+
+.nav-list {
+width: 100%;
+height: 44px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.nav-item {
+height: 44px;
+display: flex;
+align-items: center;
+}
+
+.nav-link {
+font-size: 12px;
+line-height: 1;
+font-weight: 400;
+letter-spacing: -0.01em;
+color: var(--nav-text);
+opacity: 0.88;
+padding: 0 8px;
+height: 44px;
+display: flex;
+align-items: center;
+white-space: nowrap;
+transition: opacity var(--transition-apple), color var(--transition-apple);
+}
+
+.nav-link:hover {
+opacity: 1;
+color: #000000;
+}
+
+.nav-icon-link {
+color: var(--nav-text);
+opacity: 0.88;
+padding: 0 8px;
+height: 44px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: opacity var(--transition-apple), color var(--transition-apple);
+}
+
+.nav-icon-link:hover {
+opacity: 1;
+color: #000000;
+}
+
+.nav-utilities {
+display: flex;
+align-items: center;
+}
+
+/* Mobile 2-Line Hamburger Toggle (Hidden on Desktop) */
+.hamburger-btn {
+display: none;
+width: 44px;
+height: 44px;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 5px;
+cursor: pointer;
+position: relative;
+z-index: 10002;
+}
+
+.hamburger-line {
+width: 17px;
+height: 1.25px;
+background-color: var(--text-dark);
+border-radius: 1px;
+transition: transform var(--transition-apple);
+}
+
+/* Full-Screen Slide-Down Mobile Menu Drawer */
+.mobile-drawer {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 0;
+background-color: #fbfbfd;
+overflow: hidden;
+z-index: 10000;
+padding: 0 48px;
+transition: height 0.42s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.mobile-drawer-list {
+padding-top: 56px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+opacity: 0;
+transform: translateY(-10px);
+transition: opacity 0.3s ease 0.08s, transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1) 0.06s;
+}
+
+.mobile-drawer-link {
+font-size: 28px;
+line-height: 1.14286;
+font-weight: 600;
+letter-spacing: 0.007em;
+color: var(--text-dark);
+display: block;
+padding: 2px 0;
+transition: color var(--transition-apple);
+}
+
+.mobile-drawer-link:hover {
+color: var(--blue-primary);
+}
+
+/* ==========================================================================
+3. RIBBON BANNER
+========================================================================== */
+.ribbon-banner {
+background-color: var(--bg-surface-light);
+color: var(--text-dark);
+text-align: center;
+padding: 12px 20px;
+font-size: 14px;
+line-height: 1.42859;
+font-weight: 400;
+letter-spacing: -0.016em;
+}
+
+.ribbon-link {
+color: var(--blue-link-light);
+margin-left: 4px;
+white-space: nowrap;
+transition: color var(--transition-apple);
+}
+
+.ribbon-link:hover {
+text-decoration: underline;
+}
+
+/* ==========================================================================
+4. HERO SECTIONS (FULL-BLEED SHOWCASE)
+========================================================================== */
+.hero-stack {
+display: flex;
+flex-direction: column;
+gap: var(--grid-gutter);
+margin-bottom: var(--grid-gutter);
+}
+
+.hero-unit {
+position: relative;
+width: 100%;
+height: 692px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+user-select: none;
+}
+
+.unit-overlay-link {
+position: absolute;
+inset: 0;
+z-index: 2;
+}
+
+.hero-copy {
+position: relative;
+z-index: 3;
+padding-top: 55px;
+padding-left: 20px;
+padding-right: 20px;
+max-width: 740px;
+pointer-events: none;
+}
+
+.hero-headline {
+font-size: 56px;
+line-height: 1.07143;
+font-weight: 600;
+letter-spacing: -0.005em;
+margin-bottom: 6px;
+}
+
+.hero-subhead {
+font-size: 28px;
+line-height: 1.14286;
+font-weight: 400;
+letter-spacing: 0.007em;
+margin-bottom: 19px;
+}
+
+.ai-gradient {
+background: linear-gradient(94deg, #0090f7 0%, #ba62fc 36%, #f2416b 70%, #f55600 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight: 500;
+}
+
+.cta-group {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 14px;
+pointer-events: auto;
+position: relative;
+z-index: 4;
+}
+
+/* Apple Pill Buttons */
+.btn-pill {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 17px;
+line-height: 1.17648;
+font-weight: 400;
+letter-spacing: -0.022em;
+padding: 11px 21px;
+border-radius: 980px;
+border: 1px solid transparent;
+cursor: pointer;
+transition:
+background-color var(--transition-apple),
+color var(--transition-apple),
+border-color var(--transition-apple),
+transform 0.18s ease;
+}
+
+.btn-pill:active {
+transform: scale(0.98);
+}
+
+.btn-primary {
+background-color: var(--blue-primary);
+color: #ffffff;
+border-color: var(--blue-primary);
+}
+
+.btn-primary:hover {
+background-color: var(--blue-hover);
+border-color: var(--blue-hover);
+}
+
+.btn-outline-blue-dark {
+background-color: transparent;
+color: var(--blue-link-dark);
+border-color: var(--blue-link-dark);
+}
+
+.btn-outline-blue-dark:hover {
+background-color: var(--blue-primary);
+border-color: var(--blue-primary);
+color: #ffffff;
+}
+
+.btn-outline-blue-light {
+background-color: transparent;
+color: var(--blue-primary);
+border-color: var(--blue-primary);
+}
+
+.btn-outline-blue-light:hover {
+background-color: var(--blue-primary);
+border-color: var(--blue-primary);
+color: #ffffff;
+}
+
+.btn-white {
+background-color: var(--text-light);
+color: var(--text-dark);
+border-color: var(--text-light);
+}
+
+.btn-white:hover {
+background-color: #ffffff;
+border-color: #ffffff;
+}
+
+.btn-outline-white {
+background-color: transparent;
+color: var(--text-light);
+border-color: var(--text-light);
+}
+
+.btn-outline-white:hover {
+background-color: var(--text-light);
+color: var(--text-dark);
+}
+
+.hero-stage {
+position: relative;
+z-index: 1;
+width: 100%;
+flex: 1;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+}
+
+.hero-svg-art {
+width: 100%;
+max-width: 980px;
+height: auto;
+max-height: 440px;
+}
+
+/* Hero 1: iPhone 16 Pro */
+.hero-iphone-pro {
+background: radial-gradient(ellipse 78% 52% at 50% 84%, rgba(180, 138, 100, 0.24) 0%, rgba(32, 24, 18, 0.45) 48%, #000000 86%);
+background-color: var(--bg-surface-dark);
+color: var(--text-light);
+}
+
+/* Hero 2: iPhone 16 */
+.hero-iphone-16 {
+background: linear-gradient(180deg, #0e1b4d 0%, #375ce0 38%, #7798fc 72%, #d8e2ff 100%);
+color: #ffffff;
+}
+
+/* Hero 3: Apple Watch Series 10 */
+.hero-watch {
+background-color: var(--bg-surface-light);
+color: var(--text-dark);
+}
+
+.watch-lockup {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+font-size: 46px;
+line-height: 1.05;
+font-weight: 700;
+letter-spacing: -0.02em;
+}
+
+.watch-series-eyebrow {
+font-size: 16px;
+font-weight: 700;
+letter-spacing: 0.15em;
+color: var(--text-dark);
+margin-top: 3px;
+margin-bottom: 8px;
+}
+
+/* ==========================================================================
+5. TWO-COLUMN RESPONSIVE PROMO GRID (12px GAP, 580px HEIGHT)
+========================================================================== */
+.promo-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: var(--grid-gutter);
+padding: 0 var(--grid-gutter);
+margin-bottom: var(--grid-gutter);
+}
+
+.promo-card {
+position: relative;
+height: 580px;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+user-select: none;
+}
+
+.card-light {
+background-color: var(--bg-surface-light);
+color: var(--text-dark);
+}
+
+.card-dark {
+background-color: var(--bg-surface-dark);
+color: var(--text-light);
+}
+
+.card-vision {
+background-color: var(--bg-surface-light);
+color: var(--text-dark);
+justify-content: space-between;
+}
+
+.card-vision .promo-visual {
+order: 1;
+align-items: center;
+padding-top: 24px;
+}
+
+.card-vision .promo-copy {
+order: 2;
+padding-top: 0;
+padding-bottom: 46px;
+}
+
+.promo-copy {
+position: relative;
+z-index: 3;
+padding-top: 48px;
+padding-left: 24px;
+padding-right: 24px;
+max-width: 440px;
+pointer-events: none;
+}
+
+.promo-title {
+font-size: 40px;
+line-height: 1.1;
+font-weight: 600;
+letter-spacing: 0em;
+margin-bottom: 5px;
+}
+
+.logo-lockup {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 5px;
+font-size: 38px;
+line-height: 1.1;
+font-weight: 600;
+letter-spacing: -0.015em;
+margin-bottom: 6px;
+}
+
+.promo-subhead {
+font-size: 21px;
+line-height: 1.2381;
+font-weight: 400;
+letter-spacing: 0.016em;
+margin-bottom: 16px;
+}
+
+.promo-card .btn-pill {
+font-size: 14px;
+line-height: 1.42859;
+padding: 7px 15px;
+}
+
+.promo-visual {
+position: relative;
+z-index: 1;
+width: 100%;
+flex: 1;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+}
+
+.promo-visual svg {
+width: 100%;
+max-width: 560px;
+height: auto;
+max-height: 365px;
+}
+
+/* ==========================================================================
+6. APPLE TV+ PURE CSS SCROLL-SNAP SHOWCASE GALLERY
+========================================================================== */
+.tv-showcase {
+width: 100%;
+padding: 6px 0 28px;
+background-color: var(--bg-page);
+}
+
+.tv-track {
+display: flex;
+gap: 15px;
+overflow-x: auto;
+scroll-snap-type: x mandatory;
+scroll-behavior: smooth;
+padding: 0 calc(50vw - 490px);
+scrollbar-width: none;
+}
+
+.tv-track::-webkit-scrollbar {
+display: none;
+}
+
+.tv-card {
+flex: 0 0 980px;
+height: 523px;
+scroll-snap-align: center;
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+padding: 36px 48px;
+color: #ffffff;
+}
+
+.tv-card-severance {
+background: radial-gradient(circle at 75% 30%, #234e52 0%, #0f292e 45%, #061214 100%);
+}
+
+.tv-card-silo {
+background: radial-gradient(circle at 70% 25%, #5c3a21 0%, #291a10 48%, #0f0906 100%);
+}
+
+.tv-card-shrinking {
+background: radial-gradient(circle at 72% 28%, #1e40af 0%, #172554 48%, #090d1f 100%);
+}
+
+.tv-card-foundation {
+background: radial-gradient(circle at 75% 30%, #6b21a8 0%, #2e1065 48%, #0f0524 100%);
+}
+
+.tv-card-header {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+}
+
+.tv-brand {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+font-size: 22px;
+font-weight: 600;
+letter-spacing: -0.02em;
+}
+
+.tv-keyart {
+my-auto: 0;
+}
+
+.tv-eyebrow {
+display: block;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 0.18em;
+color: rgba(255, 255, 255, 0.78);
+margin-bottom: 6px;
+}
+
+.tv-show-title {
+font-size: 64px;
+line-height: 1;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+}
+
+.tv-card-footer {
+display: flex;
+align-items: center;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+.tv-stream-btn {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background-color: #ffffff;
+color: var(--text-dark);
+font-size: 14px;
+font-weight: 600;
+padding: 12px 22px;
+border-radius: 980px;
+transition: background-color var(--transition-apple), transform 0.18s ease;
+}
+
+.tv-stream-btn:hover {
+background-color: var(--bg-surface-light);
+transform: scale(1.02);
+}
+
+.tv-caption {
+font-size: 19px;
+line-height: 1.25;
+text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.tv-caption strong {
+font-weight: 700;
+}
+
+.tv-pagination {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 14px;
+margin-top: 16px;
+}
+
+.tv-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background-color: rgba(0, 0, 0, 0.24);
+transition: background-color var(--transition-apple), transform var(--transition-apple);
+}
+
+.tv-dot:hover,
+.tv-dot:first-child {
+background-color: rgba(0, 0, 0, 0.75);
+transform: scale(1.15);
+}
+
+/* ==========================================================================
+7. OFFICIAL APPLE MULTI-COLUMN FOOTER (#f5f5f7)
+========================================================================== */
+.global-footer {
+background-color: var(--bg-surface-light);
+color: var(--text-muted-light);
+font-size: 12px;
+line-height: 1.33337;
+font-weight: 400;
+letter-spacing: -0.01em;
+}
+
+.footer-container {
+max-width: 980px;
+margin: 0 auto;
+padding: 17px 22px 24px;
+}
+
+.footer-footnotes {
+padding-bottom: 16px;
+border-bottom: 1px solid var(--border-divider);
+display: flex;
+flex-direction: column;
+gap: 9.6px;
+}
+
+.footer-directory {
+padding-top: 20px;
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 20px;
+}
+
+.footer-col {
+display: flex;
+flex-direction: column;
+gap: 24px;
+}
+
+.footer-group summary {
+list-style: none;
+font-size: 12px;
+font-weight: 600;
+color: var(--text-dark);
+margin-bottom: 9.6px;
+cursor: default;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.footer-group summary::-webkit-details-marker {
+display: none;
+}
+
+.footer-group summary .plus-icon {
+display: none;
+}
+
+.footer-links {
+display: flex;
+flex-direction: column;
+gap: 9.6px;
+}
+
+.footer-links a {
+color: #424245;
+transition: color var(--transition-apple);
+}
+
+.footer-links a:hover {
+color: var(--text-dark);
+text-decoration: underline;
+}
+
+.footer-legal-section {
+padding-top: 34px;
+}
+
+.footer-shop-bar {
+padding-bottom: 8px;
+margin-bottom: 8px;
+border-bottom: 1px solid var(--border-divider);
+}
+
+.footer-shop-bar a {
+color: var(--blue-link-light);
+text-decoration: underline;
+}
+
+.footer-legal-row {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+padding-top: 4px;
+}
+
+.footer-legal-left {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 24px;
+}
+
+.footer-legal-links {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+}
+
+.footer-legal-links li {
+padding-right: 10px;
+margin-right: 10px;
+border-right: 1px solid var(--text-muted-dark);
+}
+
+.footer-legal-links li:last-child {
+padding-right: 0;
+margin-right: 0;
+border-right: none;
+}
+
+.footer-legal-links a,
+.footer-locale {
+color: #424245;
+transition: color var(--transition-apple);
+}
+
+.footer-legal-links a:hover,
+.footer-locale:hover {
+color: var(--text-dark);
+text-decoration: underline;
+}
+
+/* ==========================================================================
+8. RESPONSIVE MEDIA QUERIES (LAPTOP, TABLET & MOBILE <= 833px)
+========================================================================== */
+@media (max-width: 1068px) {
+.hero-unit {
+height: 620px;
+}
+
+.hero-headline {
+font-size: 48px;
+line-height: 1.08349;
+}
+
+.hero-subhead {
+font-size: 24px;
+line-height: 1.16667;
+}
+
+.promo-card {
+height: 520px;
+}
+
+.promo-title {
+font-size: 32px;
+line-height: 1.125;
+}
+
+.promo-subhead {
+font-size: 19px;
+line-height: 1.21053;
+}
+
+.tv-track {
+padding: 0 calc(50vw - 345px);
+}
+
+.tv-card {
+flex: 0 0 690px;
+height: 390px;
+padding: 28px 34px;
+}
+
+.tv-show-title {
+font-size: 46px;
+}
+}
+
+@media (max-width: 833px) {
+/* Mobile Navigation Bar & Slide-Down Drawer */
+.nav-container {
+padding: 0 6px 0 16px;
+}
+
+.nav-desktop-only {
+display: none;
+}
+
+.hamburger-btn {
+display: flex;
+}
+
+.nav-toggle-input:checked ~ .global-nav .mobile-drawer {
+height: 100vh;
+}
+
+.nav-toggle-input:checked ~ .global-nav .mobile-drawer-list {
+opacity: 1;
+transform: translateY(0);
+}
+
+.nav-toggle-input:checked ~ .global-nav .line-top {
+transform: translateY(3.125px) rotate(45deg);
+}
+
+.nav-toggle-input:checked ~ .global-nav .line-bottom {
+transform: translateY(-3.125px) rotate(-45deg);
+}
+
+/* Mobile Hero Sections */
+.hero-unit {
+height: 500px;
+}
+
+.hero-copy {
+padding-top: 38px;
+}
+
+.hero-headline {
+font-size: 32px;
+line-height: 1.125;
+letter-spacing: 0.004em;
+}
+
+.hero-subhead {
+font-size: 19px;
+line-height: 1.21053;
+margin-bottom: 14px;
+}
+
+.btn-pill {
+font-size: 14px;
+padding: 8px 16px;
+}
+
+.watch-lockup {
+font-size: 34px;
+}
+
+/* Vertically Stacked Single-Column Promo Grid */
+.promo-grid {
+grid-template-columns: 1fr;
+padding: 0;
+}
+
+.promo-card {
+height: 500px;
+}
+
+.promo-copy {
+padding-top: 38px;
+}
+
+/* Mobile Apple TV+ Cards */
+.tv-track {
+padding: 0 20px;
+}
+
+.tv-card {
+flex: 0 0 calc(100vw - 40px);
+height: 440px;
+padding: 24px;
+}
+
+.tv-show-title {
+font-size: 36px;
+}
+
+.tv-caption {
+font-size: 16px;
+}
+
+/* Mobile Footer Accordions (/) */
+.footer-directory {
+grid-template-columns: 1fr;
+gap: 0;
+padding-top: 10px;
+}
+
+.footer-col {
+gap: 0;
+}
+
+.footer-group {
+border-bottom: 1px solid var(--border-divider);
+}
+
+.footer-group summary {
+padding: 11px 0;
+margin-bottom: 0;
+cursor: pointer;
+font-weight: 400;
+}
+
+.footer-group summary .plus-icon {
+display: inline-block;
+font-size: 16px;
+line-height: 1;
+transition: transform var(--transition-apple);
+}
+
+.footer-group[open] summary .plus-icon {
+transform: rotate(45deg);
+}
+
+.footer-links {
+padding: 4px 0 14px 12px;
+}
+
+.footer-shop-bar {
+border-bottom: none;
+}
+
+.footer-legal-row {
+flex-direction: column-reverse;
+align-items: flex-start;
+gap: 10px;
+}
+
+.footer-legal-left {
+flex-direction: column;
+align-items: flex-start;
+gap: 8px;
+}
+}
